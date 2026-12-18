@@ -1,30 +1,26 @@
 # Fixed points of strictly non-Volterra quadratic stochastic operators in four or more types
 
-Companion material for the paper of the same title (Y. Shmalo, September 2026), which answers Problem 11
-of Ganikhodzhaev and Rozikov, *Quadratic stochastic operators: results and open problems* (2009): Theorem 6
-(unique, non-attractive fixed point of a strictly non-Volterra operator on three types) does not extend to
-four or more types. Non-attractiveness fails from four types (the equiprobable family of Jamilov, Ladra
-and Mukhitdinov, 2017); uniqueness fails from five types, by a rational operator with two fixed points
-studied by Jamilov (Uzbek Math. J., 2017), which the paper shows to be one member of a family in which
-the count is always exactly two, and a six-type operator has a whole segment of fixed points. Uniqueness
-at four types is left open and reduced to one determinant inequality by an index count.
+[Yitzchak Shmalo](https://yspennstate.github.io/) · September 2026 · [Read the paper](paper/qso_fixed_points.pdf) · [LaTeX source](paper/qso_fixed_points.tex)
 
-Contents
+**Every strictly non-Volterra quadratic stochastic operator on four types has exactly one fixed point.** Section 6 proves uniqueness even when some permitted coefficients vanish. The proof bounds each fixed-point coordinate by $(3-\sqrt{5})/2$ and controls the mass transferred between two pairs of types.
 
-- `paper/` the LaTeX source and the compiled PDF.
-- `numerics/qso_fixed_points.py` the numerical companion: exact verification of the five-type operator, all
-  its fixed points (Newton and an exact Groebner solve), its dynamics, the equiprobable family, six-type
-  operators with two invariant triples, and fixed-point counts for random operators on four to six types;
-  `numerics/results.md` is its output.
-- `figures/` the figure produced by the script.
-- `lean/QSOFixedPoints.lean` the Lean 4 verification (operator and Jacobian for any number of types; Euler's
-  identity, zero trace, the invariant-face lemma, the four-type face observation; the five-type operator's
-  conditions, fixed points, Jacobians and complete spectra; the equiprobable four-type Jacobian at the
-  barycentre; the six-type segment of fixed points), with the build log and axiom report. It compiles
-  against Mathlib with Lean 4.33.1 (`lean/lean-toolchain`, `lean/lake-manifest.json`).
-- `lean/QSOFourTypeUnique.lean` the Lean 4 proof of the four-type uniqueness theorem (`QSO4.unique_fixed_point`):
-  for any coefficient table on four types that is symmetric, nonnegative, stochastic and strictly non-Volterra,
-  two fixed points in the simplex coincide. `lean/build_four_type.log` is its build and axiom report.
+The paper addresses the fixed-point clauses of Problem 11 in Ganikhodzhaev and Rozikov, *Quadratic stochastic operators: results and open problems* (2009). A strictly non-Volterra operator assigns zero probability to offspring inheriting either parent’s type.
 
-To reproduce the numerics: `python numerics/qso_fixed_points.py` (numpy, sympy, matplotlib). To check the
-Lean file: put it in a Lake project depending on Mathlib at the pinned commit and run `lake env lean QSOFixedPoints.lean`.
+| Number of types | What can happen |
+| --- | --- |
+| Three | Rozikov and Zhamilov proved that every such operator has a unique fixed point and that this point is never attractive. |
+| Four | The fixed point is always unique. It can be attractive, as in the equiprobable family of Jamilov, Ladra and Mukhitdinov. |
+| Five | Jamilov’s five-type example has two fixed points. Section 4 places it in a family of operators with exactly two fixed points. |
+| Six or more | Two disjoint invariant triples yield distinct fixed points. Section 5 gives a six-type example with a whole segment of fixed points. |
+
+Brouwer’s theorem supplies existence. The [Lean proof of four-type uniqueness](lean/QSOFourTypeUnique.lean) checks that any two simplex fixed points coincide. The [build log](lean/build_four_type.log) records the result and its axiom dependencies. The paper’s open questions concern cycles and the maximum number of isolated fixed points.
+
+## Files
+
+- [Numerical companion](numerics/qso_fixed_points.py) and [results](numerics/results.md). These cover the five-type example, its exact fixed points, the equiprobable family, and numerical tests on four to six types. The [figures](figures/) show the computed counts.
+- [Lean checks](lean/QSOFixedPoints.lean) and [axiom report](lean/build_and_axioms.log). These cover selected operator identities, invariant faces, example fixed points and spectra. The four-type uniqueness proof is in the separate file linked above.
+- [Lean version](lean/lean-toolchain) and [dependency manifest](lean/lake-manifest.json).
+
+## Reproduction
+
+Run `python numerics/qso_fixed_points.py` with NumPy, SymPy and Matplotlib installed. To check the Lean proofs, place both `.lean` files in a Lake project with the pinned Mathlib dependency. Run `lake env lean QSOFixedPoints.lean` and `lake env lean QSOFourTypeUnique.lean`.
