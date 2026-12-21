@@ -1,5 +1,7 @@
 # Fixed points of strictly non-Volterra quadratic stochastic operators in four or more types
 
+DOI: [10.13140/rg.2.2.19892.21121](https://doi.org/10.13140/rg.2.2.19892.21121)
+
 [Yitzchak Shmalo](https://yspennstate.github.io/) · September 2026 · [Read the paper](paper/qso_fixed_points.pdf) · [LaTeX source](paper/qso_fixed_points.tex)
 
 **Every strictly non-Volterra quadratic stochastic operator on four types has exactly one fixed point.** Section 6 proves uniqueness even when some permitted coefficients vanish. The proof bounds each fixed-point coordinate by $(3-\sqrt{5})/2$ and controls the mass transferred between two pairs of types.
