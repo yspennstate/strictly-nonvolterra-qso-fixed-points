@@ -1,5 +1,7 @@
 # Fixed points of strictly non-Volterra quadratic stochastic operators in four or more types
 
+Zenodo: [doi:10.5281/zenodo.23329730](https://doi.org/10.5281/zenodo.23329730) (all versions).
+
 DOI: [10.13140/rg.2.2.19892.21121](https://doi.org/10.13140/rg.2.2.19892.21121)
 
 [Yitzchak Shmalo](https://yspennstate.github.io/) · September 2026 · [Read the paper](paper/qso_fixed_points.pdf) · [LaTeX source](paper/qso_fixed_points.tex)
